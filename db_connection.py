@@ -13,12 +13,19 @@ def get_conn():
     try:
         if conn is None or conn.closed:
             # Usa exatamente as mesmas credenciais do seu código Java.
+            # conn = psycopg2.connect(
+            #     host="maglev.proxy.rlwy.net",
+            #     port="46549",
+            #     dbname="railway",
+            #     user="postgres",
+            #     password="AgtuiEbNAzEmCGjDoyHDNeFrjEOxthlv"
+            # )
             conn = psycopg2.connect(
-                host="maglev.proxy.rlwy.net",
-                port="46549",
+                host="localhost",
+                port="5432",
                 dbname="railway",
                 user="postgres",
-                password="AgtuiEbNAzEmCGjDoyHDNeFrjEOxthlv"
+                password="aluno"
             )
         return conn
     except psycopg2.OperationalError as e:

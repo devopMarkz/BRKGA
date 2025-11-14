@@ -84,6 +84,9 @@ class EnsalamentoDecoder:
         # Armazena a última solução decodificada na forma de inteiros, útil para análise posterior.
         self.last_individuo: List[int] = []
 
+        # <> NOVO: Inicializa o contador de execuções do decoder.
+        self.decode_count = 0
+
     def decode(self, chromosome: List[float], rewrite: bool) -> float:
         """
         Este é o método principal do decoder. Ele recebe um cromossomo e calcula seu fitness.
@@ -93,6 +96,9 @@ class EnsalamentoDecoder:
         :param rewrite: Um booleano que indica se devemos guardar a solução decodificada em `self.last_individuo`.
         :return: Um valor float que representa o custo (fitness) da solução, ou seja, o número total de conflitos.
         """
+        # <> NOVO: Incrementa o contador toda vez que a função é chamada.
+        self.decode_count += 1
+
         # Caso de borda: se não houver salas, todas as aulas são automaticamente um conflito.
         if self.total_comb == 0:
             return float(self.total_aulas)
